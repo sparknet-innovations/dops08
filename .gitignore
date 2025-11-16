@@ -1,0 +1,101 @@
+############################
+# Node.js (Frontend/Backend)
+############################
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+dist/
+build/
+.cache/
+.next/
+out/
+logs/
+*.log
+
+# Runtime
+*.pid
+*.seed
+*.pid.lock
+
+############################
+# Environment Files
+############################
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+app/frontend/.env
+app/backend/.env
+
+############################
+# Docker
+############################
+# Docker build artifacts
+*.tar
+docker-compose.override.yml
+.dockerignore
+
+############################
+# Terraform
+############################
+# Terraform state files
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+terraform.tfvars.json
+.crash
+.terraform/
+.terraform.lock.hcl
+
+############################
+# VS Code
+############################
+.vscode/
+.history/
+
+############################
+# OS Files
+############################
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+############################
+# Logs and temp
+############################
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+############################
+# Python (if needed)
+############################
+__pycache__/
+*.pyc
+*.pyo
+
+############################
+# Misc
+############################
+
+.idea/
+*.iml

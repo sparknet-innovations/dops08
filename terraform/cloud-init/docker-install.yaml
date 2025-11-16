@@ -1,0 +1,70 @@
+#cloud-config
+##############################################
+# 🚀 Designer Costume Project - Cloud Init Script
+# Automatically installs Docker, Docker Compose, and Grafana Agent on Azure VM
+##############################################
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - lsb-release
+  - unzip
+  - ufw
+
+runcmd:
+  # ----------------------------
+  # 🐳 Install Docker
+  # ----------------------------
+  - echo "🔹 Installing Docker..."
+  - curl -fsSL https://get.docker.com -o /tmp/get-docker.sh
+  - sh /tmp/get-docker.sh
+  - usermod -aG docker azureuser || true
+
+  # ----------------------------
+  # 🧩 Install Docker Compose v2
+  # ----------------------------
+  - echo "🔹 Installing Docker Compose..."
+  - mkdir -p /usr/local/lib/docker/cli-plugins
+  - curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose
+  - chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+  # ----------------------------
+  # ⚙️ Enable and start Docker
+  # ----------------------------
+  - systemctl enable docker
+  - systemctl start docker
+
+  # ----------------------------
+  # 🛡️ Configure Firewall (UFW)
+  # ----------------------------
+  - echo "🔹 Configuring UFW firewall..."
+  - ufw allow OpenSSH
+  - ufw allow 80/tcp    # Frontend
+  - ufw allow 5000/tcp  # Backend
+  - ufw --force enable
+
+  # ----------------------------
+  # 📊 Install Grafana Agent
+  # ----------------------------
+  - echo "🔹 Installing Grafana Agent..."
+  - curl -L "https://github.com/grafana/agent/releases/latest/download/grafana-agent-linux-amd64.zip" -o /tmp/agent.zip
+  - unzip /tmp/agent.zip -d /usr/local/bin/
+  - chmod +x /usr/local/bin/grafana-agent
+  - mkdir -p /etc/grafana-agent
+
+  # Placeholder config — actual config will be uploaded later via deployment script
+  - echo "# Grafana Agent config placeholder" > /etc/grafana-agent/grafana-agent.yaml
+
+  # ----------------------------
+  # 🧾 Verification
+  # ----------------------------
+  - echo "✅ Docker version:" >> /var/log/cloud-init-output.log
+  - docker --version >> /var/log/cloud-init-output.log 2>&1
+  - echo "✅ Docker Compose version:" >> /var/log/cloud-init-output.log
+  - docker compose version >> /var/log/cloud-init-output.log 2>&1
+  - echo "✅ Cloud-init setup completed successfully." >> /var/log/cloud-init-output.log

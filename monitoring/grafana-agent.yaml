@@ -1,0 +1,66 @@
+##############################################
+# 📊 Grafana Agent Configuration
+# Designer Costume Project - Azure → Grafana Cloud
+##############################################
+
+server:
+  # The local web interface for the Grafana Agent
+  http_listen_port: 12345
+  log_level: info
+
+metrics:
+  global:
+    scrape_interval: 15s
+    scrape_timeout: 10s
+
+  configs:
+    - name: system-metrics
+      scrape_configs:
+        # -------------------------
+        # 🖥️ Node Exporter (Host Metrics)
+        # -------------------------
+        - job_name: 'node'
+          static_configs:
+            - targets: ['localhost:9100']
+
+        # -------------------------
+        # 🐳 cAdvisor (Container Metrics)
+        # -------------------------
+        - job_name: 'cadvisor'
+          static_configs:
+            - targets: ['localhost:8080']
+
+        # -------------------------
+        # 🧩 Docker Daemon Metrics (Optional)
+        # -------------------------
+        - job_name: 'docker'
+          static_configs:
+            - targets: ['localhost:9323']
+          metrics_path: /metrics
+          scheme: http
+
+# -------------------------
+# 📡 Remote Write Configuration
+# Sends metrics to Grafana Cloud (Prometheus endpoint)
+# -------------------------
+remote_write:
+  - url: https://prometheus-blocks-prod.grafana.net/api/prom/push
+    basic_auth:
+      username: <GRAFANA_INSTANCE_ID>   # Replace with Grafana Cloud Instance ID
+      password: <GRAFANA_API_KEY>       # Replace with Grafana API Key
+
+# -------------------------
+# 🗃️ WAL (Write-Ahead Log) Storage (Improves Reliability)
+# -------------------------
+wal_directory: /var/lib/grafana-agent/data
+
+# -------------------------
+# 🧾 Logs and Diagnostics
+# -------------------------
+integrations:
+  agent:
+    enabled: true
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: "designer-costume-vm"

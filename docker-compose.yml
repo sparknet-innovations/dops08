@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
+    image: <dockerhub_username>/designer-costume-backend:latest
+    container_name: designer-backend
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb+srv://trickludo5271_db_user:<db_passowrd>@electromart.qp39tvs.mongodb.net/?appName=electromart
+      - CORS_ORIGIN=https://designer-frontend.livelygrass-20ba0d76.centralus.azurecontainerapps.io
+    ports:
+      - "5000:5001"
+
+  frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_BASE_URL: "https://designer-backend.livelygrass-20ba0d76.centralus.azurecontainerapps.io"
+    image: <dockerhub_username>/designer-costume-frontend:latest
+    container_name: designer-frontend
+    ports:
+      - "5000:80"
