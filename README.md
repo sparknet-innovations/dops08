@@ -1,134 +1,106 @@
-# Home-Appliance  DevOps Internship Project
+# **Designer Costume – DevOps Internship Project**
 
-## Overview
+## **Overview**
 
-Home-Appliance is a full-stack e-commerce web application built to demonstrate **real-world DevOps implementation on Microsoft Azure**.
+This project is a cloud-native web application deployed using **DevOps best practices on Microsoft Azure**.
+The application consists of a **React frontend**, **Node.js backend**, and **MongoDB Atlas** database, fully containerized and deployed using **Azure Container Apps** and **Infrastructure as Code (Terraform)**.
 
-The project follows a **cloud-native, containerized architecture** and intentionally includes **DevOps misconfigurations** to simulate real industry scenarios.
-This repository serves as a **hands-on DevOps internship project** focused on troubleshooting, optimization, and deployment best practices.
-
----
-
-## ✨ Key Features
-
-* Full-stack MERN application (Frontend + Backend)
-* Containerized services using Docker
-* Azure-based cloud infrastructure
-* CI/CD-ready project structure
-* Infrastructure as Code (Terraform)
-* Monitoring and security tooling included
-* Designed for DevOps debugging and optimization exercises
+The **primary objective of this repository** is to serve as a **reference Azure deployment containing intentional DevOps misconfigurations**.
+Interns are required to **identify, fix, and re-implement the same application on AWS Free Tier** as part of the internship evaluation.
 
 ---
 
-## 🏗 Architecture
+## **Key Features**
 
-### High-Level Components:
-
-* **Frontend** – React-based web application
-* **Backend** – Node.js + Express REST API
-* **Database** – MongoDB (managed service)
-* **Containerization** – Docker
-* **Cloud Platform** – Microsoft Azure
-* **Monitoring** – Prometheus & Node Exporter
-* **Security** – Trivy & Hadolint
-* **Infrastructure Management** – Terraform
+* Full-stack application (React + Node.js)
+* Dockerized frontend and backend services
+* Azure Container Apps–based deployment
+* Terraform Infrastructure as Code
+* CI/CD pipeline using GitHub Actions
+* Security scanning with Trivy
+* Structured scripts for deployment and automation
+* Designed specifically for **DevOps learning & troubleshooting**
 
 ---
 
-## 🧰 Technology Stack
+## **Architecture**
 
-### Application
+The current implementation follows a **container-based cloud architecture**:
 
-* React.js
-* Node.js
-* Express.js
-* MongoDB
+* Frontend and backend are packaged as Docker images
+* Images are deployed as **Azure Container Apps**
+* Centralized Container App Environment
+* External ingress enabled for public access
+* Infrastructure provisioned using Terraform
+* CI/CD pipeline automates build and deploy stages
 
-### DevOps & Cloud
+> ⚠️ This architecture intentionally includes misconfigurations for learning purposes.
 
-* Docker
-* GitHub
-* GitHub Actions
+---
+
+## **Technology Stack**
+
+### **Application**
+
+* React (Frontend)
+* Node.js & Express (Backend)
+* MongoDB Atlas (Database)
+
+### **DevOps & Cloud**
+
+* Docker & Docker Compose
 * Terraform
 * Azure Container Apps
-* Azure Container Registry (ACR)
-* Azure Virtual Machine
-* Azure Virtual Network
-* Azure Monitor
-* Prometheus
-* Trivy
-* Hadolint
+* Azure Resource Groups
+* GitHub Actions (CI/CD)
+* Trivy (Security Scanning)
 
 ---
 
-## 🚀 Deployment Steps (High-Level)
+## **Deployment Steps (Azure – Reference Only)**
 
-> ⚠️ **Detailed deployment steps are intentionally not provided.**
+> ⚠️ These steps describe the **existing Azure deployment**.
+> Interns must **NOT reuse Azure** and must deploy independently on AWS.
 
-1. Review the existing Azure-based infrastructure
-2. Analyze container and pipeline configurations
-3. Identify deployment and configuration issues
-4. Apply DevOps best practices
-5. Validate application availability and performance
+1. Clone the repository
+2. Build Docker images for frontend and backend
+3. Provision Azure resources using Terraform
+4. Deploy containers using Azure Container Apps
+5. Verify application access via generated FQDN URLs
 
 ---
 
-## ☁️ Azure Services Used
+## **Azure Services Used**
 
 * Azure Resource Group
+* Azure Container App Environment
 * Azure Container Apps
-* Azure Container Registry (ACR)
-* Azure Virtual Network
-* Azure Virtual Machine
-* Azure Log Analytics
-* Azure Monitor
+* Azure Container Registry (optional)
+* Azure Networking (Ingress)
+* Azure Monitor (optional)
 
 ---
 
-## 📦 Deliverables
+## **Deliverables (For Interns)**
 
-Each intern must submit:
+Interns must submit:
 
-* 📄 **Project Report** (Word or PDF)
-* 🔗 **GitHub Repository Link**
-* 🌐 **Application Deployment Links**
-* 🎥 **Video Walkthrough (5–10 minutes)**
-
----
-
-## 📊 Evaluation Criteria
-
-| Criteria                            | Weight |
-| ----------------------------------- | ------ |
-| Identification of Misconfigurations | 25%    |
-| DevOps Implementation Quality       | 25%    |
-| CI/CD Understanding                 | 20%    |
-| Documentation Quality               | 15%    |
-| Video Walkthrough                   | 10%    |
-| Best Practices & Security           | 5%     |
+* ✅ Project Report (Word/PDF)
+* ✅ GitHub Repository (own account)
+* ✅ AWS Deployment Link (Free Tier only)
+* ✅ 5–10 minute Video Walkthrough
 
 ---
 
-## ⚠️ Important Rules
+## **Evaluation Criteria**
 
-* Interns must use **their own GitHub repository**
-* Code sharing is strictly prohibited
-* Each submission must be implemented individually
-* Only free-tier eligible services must be used
-* Incomplete submissions will not be evaluated
-
----
-
-## 🎯 Learning Outcomes
-
-* Understanding Azure-based DevOps workflows
-* Hands-on experience with containerized applications
-* Troubleshooting real-world DevOps issues
-* Infrastructure as Code fundamentals
-* Monitoring and security best practices
-
----
-
-### 🚀 Happy Learning & Building!
+| Area                               | Weightage |
+| ---------------------------------- | --------- |
+| Azure Misconfigurations Identified | 20%       |
+| Fix Strategy & Documentation       | 20%       |
+| AWS Deployment (Free Tier)         | 20%       |
+| CI/CD Pipeline Implementation      | 15%       |
+| Security & Best Practices          | 10%       |
+| Report Quality                     | 10%       |
+| Video Walkthrough                  | 5%        |
 
