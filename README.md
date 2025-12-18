@@ -33,9 +33,7 @@ The current implementation follows a **container-based cloud architecture**:
 * External ingress enabled for public access
 * Infrastructure provisioned using Terraform
 * CI/CD pipeline automates build and deploy stages
-
-> ⚠️ This architecture intentionally includes misconfigurations for learning purposes.
-
+  
 ---
 
 ## **Technology Stack**
@@ -103,4 +101,5 @@ Interns must submit:
 | Security & Best Practices          | 10%       |
 | Report Quality                     | 10%       |
 | Video Walkthrough                  | 5%        |
+
 
